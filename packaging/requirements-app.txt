@@ -1,0 +1,31 @@
+# The desktop application's RUNTIME dependencies, exact pins (PHASE_C.md section 6).
+# Python 3.11, Windows 10 64-bit. Model packages match the training environment
+# (Model Code/requirements.txt) exactly: the bundle must load under scikit-learn 1.8.0, and
+# the emoji version is part of the model (emoji names are the emoji_slots keys).
+# Nothing else may be added without a Phase C decision (stop condition 3).
+#
+#   py -3.11 -m venv .venv-app
+#   .venv-app\Scripts\python.exe -m pip install --upgrade "pip>=24.2"   (see the note below)
+#   .venv-app\Scripts\python.exe -m pip install -r packaging\requirements-app.txt
+#
+# pip 24.2 or newer reads the Windows certificate store; on this machine HTTPS is re-signed by
+# antivirus software and the pip bundled with Python 3.11.4 fails certificate verification.
+
+# ---- model (identical to training) ---------------------------------------------
+numpy==2.4.4
+scipy==1.17.1
+scikit-learn==1.8.0
+joblib==1.5.3
+emoji==2.16.0
+threadpoolctl==3.7.0
+
+# ---- data files ------------------------------------------------------------------
+pandas==3.0.2
+python-dateutil==4.0.0
+tzdata==2026.6
+openpyxl==3.1.5
+et_xmlfile==2.0.0
+
+# ---- interface (LGPL; PySide6-Essentials = QtCore/QtGui/QtWidgets, no add-on modules) --
+PySide6-Essentials==6.12.0
+shiboken6==6.12.0

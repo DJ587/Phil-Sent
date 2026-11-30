@@ -1,0 +1,43 @@
+# Training, benchmarking and experiments (Python 3.11, Windows 10 64-bit).
+# This is NOT the desktop application's runtime list: the app will get its own,
+# smaller file without vaderSentiment / textblob / psutil.
+#
+# Install into a fresh venv:
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install --upgrade pip
+#   .venv\Scripts\python.exe -m pip install -r "Model Code\requirements.txt"
+# pip 24.2 or newer is needed on machines whose HTTPS traffic is re-signed by
+# antivirus software; older pip does not read the Windows certificate store.
+
+# ---- model (also needed by the app) ----------------------------------------
+numpy==2.4.4
+scipy==1.17.1
+scikit-learn==1.8.0      # recorded in model.meta; a bundle must load under this version
+joblib==1.5.3
+emoji==2.16.0            # emoji names are the emoji_slots.json keys; recorded in model.meta
+
+# ---- data loading -----------------------------------------------------------
+pandas==3.0.2
+openpyxl==3.1.5
+
+# ---- benchmark only (bench.py) ------------------------------------------------
+psutil==7.2.2            # peak memory on Windows
+vaderSentiment==3.3.2    # lexicon baseline
+textblob==0.20.0         # lexicon baseline
+
+# ---- transitive, pinned for reproducibility ---------------------------------
+certifi==2026.10.23
+charset-normalizer==3.5.2
+click==8.5.0
+colorama==0.4.6
+defusedxml==0.7.1
+et_xmlfile==2.0.0
+idna==3.20
+nltk==3.10.4
+python-dateutil==4.0.0
+regex==2026.9.29
+requests==2.34.2
+threadpoolctl==3.7.0
+tqdm==4.70.1
+tzdata==2026.6
+urllib3==2.8.0

@@ -1,0 +1,620 @@
+{
+  "what": "review-queue budget curve for the STACKER: reviewing the lowest-confidence share of a file first catches this share of its errors, at this precision (estimated on validation rows; W4 rule re-applied after A5, D-27, D-28)",
+  "stamp": {
+    "split_fingerprint": "24251d4f41c7",
+    "slang_lexicon_hash": "3de8d3bb1c3e",
+    "emoji_lexicon_hash": "3a2e5cd3aa0f",
+    "sklearn": "1.8.0",
+    "python": "3.11.4",
+    "emoji": "2.16.0",
+    "core_hash": "e9fd16faf1ff",
+    "script": "stacker_curve_w4b",
+    "item": "W4 on the stacker",
+    "split": "60/20/20",
+    "scored": "5-fold grouped CV inside train+gate, cross-fitted recipe",
+    "train_gate_fingerprint": "1de2097ecff1",
+    "rows": 60069
+  },
+  "default_threshold": 0.63,
+  "base_error_rate": 0.085,
+  "budget_curve": [
+    {
+      "share": 0.001,
+      "errors_caught": 0.0073,
+      "precision": 0.6167,
+      "confidence_at_cut": 0.398
+    },
+    {
+      "share": 0.002,
+      "errors_caught": 0.0149,
+      "precision": 0.6333,
+      "confidence_at_cut": 0.4198
+    },
+    {
+      "share": 0.005,
+      "errors_caught": 0.037,
+      "precision": 0.63,
+      "confidence_at_cut": 0.4609
+    },
+    {
+      "share": 0.01,
+      "errors_caught": 0.0686,
+      "precision": 0.5824,
+      "confidence_at_cut": 0.4938
+    },
+    {
+      "share": 0.02,
+      "errors_caught": 0.1286,
+      "precision": 0.5462,
+      "confidence_at_cut": 0.5285
+    },
+    {
+      "share": 0.03,
+      "errors_caught": 0.1815,
+      "precision": 0.5139,
+      "confidence_at_cut": 0.564
+    },
+    {
+      "share": 0.04,
+      "errors_caught": 0.2379,
+      "precision": 0.5052,
+      "confidence_at_cut": 0.6001
+    },
+    {
+      "share": 0.05,
+      "errors_caught": 0.2869,
+      "precision": 0.4875,
+      "confidence_at_cut": 0.6342
+    },
+    {
+      "share": 0.075,
+      "errors_caught": 0.3982,
+      "precision": 0.4511,
+      "confidence_at_cut": 0.7071
+    },
+    {
+      "share": 0.1,
+      "errors_caught": 0.4948,
+      "precision": 0.4203,
+      "confidence_at_cut": 0.7687
+    },
+    {
+      "share": 0.15,
+      "errors_caught": 0.649,
+      "precision": 0.3676,
+      "confidence_at_cut": 0.8551
+    },
+    {
+      "share": 0.2,
+      "errors_caught": 0.7454,
+      "precision": 0.3166,
+      "confidence_at_cut": 0.9035
+    },
+    {
+      "share": 0.25,
+      "errors_caught": 0.818,
+      "precision": 0.278,
+      "confidence_at_cut": 0.9302
+    },
+    {
+      "share": 0.3,
+      "errors_caught": 0.8622,
+      "precision": 0.2442,
+      "confidence_at_cut": 0.9458
+    },
+    {
+      "share": 0.4,
+      "errors_caught": 0.9183,
+      "precision": 0.195,
+      "confidence_at_cut": 0.9621
+    },
+    {
+      "share": 0.5,
+      "errors_caught": 0.953,
+      "precision": 0.1619,
+      "confidence_at_cut": 0.97
+    },
+    {
+      "share": 0.75,
+      "errors_caught": 0.9924,
+      "precision": 0.1124,
+      "confidence_at_cut": 0.9793
+    },
+    {
+      "share": 1.0,
+      "errors_caught": 1.0,
+      "precision": 0.085,
+      "confidence_at_cut": 0.9844
+    }
+  ],
+  "threshold_curve": [
+    {
+      "threshold": 0.35,
+      "flagged_share": 0.0001,
+      "flagged_per_75000": 5,
+      "errors_caught": 0.0004,
+      "precision": 0.5,
+      "lift": 5.8857
+    },
+    {
+      "threshold": 0.36,
+      "flagged_share": 0.0002,
+      "flagged_per_75000": 15,
+      "errors_caught": 0.0014,
+      "precision": 0.5833,
+      "lift": 6.8666
+    },
+    {
+      "threshold": 0.37,
+      "flagged_share": 0.0004,
+      "flagged_per_75000": 29,
+      "errors_caught": 0.0025,
+      "precision": 0.5652,
+      "lift": 6.6533
+    },
+    {
+      "threshold": 0.38,
+      "flagged_share": 0.0006,
+      "flagged_per_75000": 42,
+      "errors_caught": 0.0041,
+      "precision": 0.6176,
+      "lift": 7.2705
+    },
+    {
+      "threshold": 0.39,
+      "flagged_share": 0.0008,
+      "flagged_per_75000": 59,
+      "errors_caught": 0.0059,
+      "precision": 0.6383,
+      "lift": 7.5136
+    },
+    {
+      "threshold": 0.4,
+      "flagged_share": 0.0011,
+      "flagged_per_75000": 80,
+      "errors_caught": 0.0076,
+      "precision": 0.6094,
+      "lift": 7.1731
+    },
+    {
+      "threshold": 0.41,
+      "flagged_share": 0.0016,
+      "flagged_per_75000": 117,
+      "errors_caught": 0.0112,
+      "precision": 0.6064,
+      "lift": 7.1379
+    },
+    {
+      "threshold": 0.42,
+      "flagged_share": 0.002,
+      "flagged_per_75000": 150,
+      "errors_caught": 0.0149,
+      "precision": 0.6333,
+      "lift": 7.4552
+    },
+    {
+      "threshold": 0.43,
+      "flagged_share": 0.0026,
+      "flagged_per_75000": 194,
+      "errors_caught": 0.019,
+      "precision": 0.6258,
+      "lift": 7.3666
+    },
+    {
+      "threshold": 0.44,
+      "flagged_share": 0.0033,
+      "flagged_per_75000": 246,
+      "errors_caught": 0.0241,
+      "precision": 0.6244,
+      "lift": 7.3496
+    },
+    {
+      "threshold": 0.45,
+      "flagged_share": 0.004,
+      "flagged_per_75000": 303,
+      "errors_caught": 0.03,
+      "precision": 0.6296,
+      "lift": 7.4116
+    },
+    {
+      "threshold": 0.46,
+      "flagged_share": 0.0049,
+      "flagged_per_75000": 368,
+      "errors_caught": 0.0364,
+      "precision": 0.6305,
+      "lift": 7.4219
+    },
+    {
+      "threshold": 0.47,
+      "flagged_share": 0.006,
+      "flagged_per_75000": 449,
+      "errors_caught": 0.0431,
+      "precision": 0.6111,
+      "lift": 7.1936
+    },
+    {
+      "threshold": 0.48,
+      "flagged_share": 0.0073,
+      "flagged_per_75000": 549,
+      "errors_caught": 0.0519,
+      "precision": 0.6023,
+      "lift": 7.0895
+    },
+    {
+      "threshold": 0.49,
+      "flagged_share": 0.009,
+      "flagged_per_75000": 675,
+      "errors_caught": 0.0623,
+      "precision": 0.5878,
+      "lift": 6.9192
+    },
+    {
+      "threshold": 0.5,
+      "flagged_share": 0.0119,
+      "flagged_per_75000": 895,
+      "errors_caught": 0.0811,
+      "precision": 0.5774,
+      "lift": 6.7968
+    },
+    {
+      "threshold": 0.51,
+      "flagged_share": 0.0149,
+      "flagged_per_75000": 1116,
+      "errors_caught": 0.1001,
+      "precision": 0.5716,
+      "lift": 6.7283
+    },
+    {
+      "threshold": 0.52,
+      "flagged_share": 0.0178,
+      "flagged_per_75000": 1332,
+      "errors_caught": 0.1168,
+      "precision": 0.5586,
+      "lift": 6.5752
+    },
+    {
+      "threshold": 0.53,
+      "flagged_share": 0.0204,
+      "flagged_per_75000": 1532,
+      "errors_caught": 0.1301,
+      "precision": 0.5412,
+      "lift": 6.3701
+    },
+    {
+      "threshold": 0.54,
+      "flagged_share": 0.0234,
+      "flagged_per_75000": 1754,
+      "errors_caught": 0.1474,
+      "precision": 0.5352,
+      "lift": 6.3004
+    },
+    {
+      "threshold": 0.55,
+      "flagged_share": 0.026,
+      "flagged_per_75000": 1953,
+      "errors_caught": 0.1623,
+      "precision": 0.5294,
+      "lift": 6.2319
+    },
+    {
+      "threshold": 0.56,
+      "flagged_share": 0.0287,
+      "flagged_per_75000": 2155,
+      "errors_caught": 0.1764,
+      "precision": 0.5214,
+      "lift": 6.138
+    },
+    {
+      "threshold": 0.57,
+      "flagged_share": 0.0319,
+      "flagged_per_75000": 2391,
+      "errors_caught": 0.1924,
+      "precision": 0.5128,
+      "lift": 6.0363
+    },
+    {
+      "threshold": 0.58,
+      "flagged_share": 0.0346,
+      "flagged_per_75000": 2598,
+      "errors_caught": 0.2071,
+      "precision": 0.5079,
+      "lift": 5.979
+    },
+    {
+      "threshold": 0.59,
+      "flagged_share": 0.0373,
+      "flagged_per_75000": 2799,
+      "errors_caught": 0.2222,
+      "precision": 0.5058,
+      "lift": 5.9539
+    },
+    {
+      "threshold": 0.6,
+      "flagged_share": 0.04,
+      "flagged_per_75000": 2997,
+      "errors_caught": 0.2377,
+      "precision": 0.5054,
+      "lift": 5.9494
+    },
+    {
+      "threshold": 0.61,
+      "flagged_share": 0.0427,
+      "flagged_per_75000": 3204,
+      "errors_caught": 0.2508,
+      "precision": 0.4988,
+      "lift": 5.8719
+    },
+    {
+      "threshold": 0.62,
+      "flagged_share": 0.0455,
+      "flagged_per_75000": 3410,
+      "errors_caught": 0.2665,
+      "precision": 0.498,
+      "lift": 5.8619
+    },
+    {
+      "threshold": 0.63,
+      "flagged_share": 0.0486,
+      "flagged_per_75000": 3646,
+      "errors_caught": 0.2816,
+      "precision": 0.4921,
+      "lift": 5.7929
+    },
+    {
+      "threshold": 0.64,
+      "flagged_share": 0.052,
+      "flagged_per_75000": 3901,
+      "errors_caught": 0.2985,
+      "precision": 0.4875,
+      "lift": 5.7387
+    },
+    {
+      "threshold": 0.65,
+      "flagged_share": 0.0555,
+      "flagged_per_75000": 4160,
+      "errors_caught": 0.3145,
+      "precision": 0.4817,
+      "lift": 5.6702
+    },
+    {
+      "threshold": 0.66,
+      "flagged_share": 0.0589,
+      "flagged_per_75000": 4417,
+      "errors_caught": 0.331,
+      "precision": 0.4774,
+      "lift": 5.6195
+    },
+    {
+      "threshold": 0.67,
+      "flagged_share": 0.0621,
+      "flagged_per_75000": 4661,
+      "errors_caught": 0.3451,
+      "precision": 0.4717,
+      "lift": 5.553
+    },
+    {
+      "threshold": 0.68,
+      "flagged_share": 0.0657,
+      "flagged_per_75000": 4926,
+      "errors_caught": 0.36,
+      "precision": 0.4657,
+      "lift": 5.4813
+    },
+    {
+      "threshold": 0.69,
+      "flagged_share": 0.069,
+      "flagged_per_75000": 5172,
+      "errors_caught": 0.3745,
+      "precision": 0.4614,
+      "lift": 5.4309
+    },
+    {
+      "threshold": 0.7,
+      "flagged_share": 0.0725,
+      "flagged_per_75000": 5437,
+      "errors_caught": 0.3894,
+      "precision": 0.4563,
+      "lift": 5.3707
+    },
+    {
+      "threshold": 0.71,
+      "flagged_share": 0.076,
+      "flagged_per_75000": 5700,
+      "errors_caught": 0.4021,
+      "precision": 0.4495,
+      "lift": 5.2913
+    },
+    {
+      "threshold": 0.72,
+      "flagged_share": 0.0795,
+      "flagged_per_75000": 5959,
+      "errors_caught": 0.4162,
+      "precision": 0.445,
+      "lift": 5.2383
+    },
+    {
+      "threshold": 0.73,
+      "flagged_share": 0.0833,
+      "flagged_per_75000": 6248,
+      "errors_caught": 0.4327,
+      "precision": 0.4412,
+      "lift": 5.1941
+    },
+    {
+      "threshold": 0.74,
+      "flagged_share": 0.087,
+      "flagged_per_75000": 6529,
+      "errors_caught": 0.4466,
+      "precision": 0.4358,
+      "lift": 5.1304
+    },
+    {
+      "threshold": 0.75,
+      "flagged_share": 0.0913,
+      "flagged_per_75000": 6846,
+      "errors_caught": 0.4615,
+      "precision": 0.4295,
+      "lift": 5.0559
+    },
+    {
+      "threshold": 0.76,
+      "flagged_share": 0.096,
+      "flagged_per_75000": 7197,
+      "errors_caught": 0.4799,
+      "precision": 0.4249,
+      "lift": 5.0014
+    },
+    {
+      "threshold": 0.77,
+      "flagged_share": 0.1007,
+      "flagged_per_75000": 7555,
+      "errors_caught": 0.4972,
+      "precision": 0.4193,
+      "lift": 4.9354
+    },
+    {
+      "threshold": 0.78,
+      "flagged_share": 0.1051,
+      "flagged_per_75000": 7885,
+      "errors_caught": 0.5124,
+      "precision": 0.4141,
+      "lift": 4.8744
+    },
+    {
+      "threshold": 0.79,
+      "flagged_share": 0.1094,
+      "flagged_per_75000": 8203,
+      "errors_caught": 0.5275,
+      "precision": 0.4097,
+      "lift": 4.8232
+    },
+    {
+      "threshold": 0.8,
+      "flagged_share": 0.1147,
+      "flagged_per_75000": 8603,
+      "errors_caught": 0.5444,
+      "precision": 0.4032,
+      "lift": 4.7461
+    },
+    {
+      "threshold": 0.81,
+      "flagged_share": 0.1202,
+      "flagged_per_75000": 9012,
+      "errors_caught": 0.5638,
+      "precision": 0.3986,
+      "lift": 4.6919
+    },
+    {
+      "threshold": 0.82,
+      "flagged_share": 0.1262,
+      "flagged_per_75000": 9468,
+      "errors_caught": 0.582,
+      "precision": 0.3917,
+      "lift": 4.6104
+    },
+    {
+      "threshold": 0.83,
+      "flagged_share": 0.1324,
+      "flagged_per_75000": 9931,
+      "errors_caught": 0.601,
+      "precision": 0.3856,
+      "lift": 4.5389
+    },
+    {
+      "threshold": 0.84,
+      "flagged_share": 0.139,
+      "flagged_per_75000": 10426,
+      "errors_caught": 0.6194,
+      "precision": 0.3786,
+      "lift": 4.4562
+    },
+    {
+      "threshold": 0.85,
+      "flagged_share": 0.146,
+      "flagged_per_75000": 10952,
+      "errors_caught": 0.6369,
+      "precision": 0.3705,
+      "lift": 4.3612
+    },
+    {
+      "threshold": 0.86,
+      "flagged_share": 0.1538,
+      "flagged_per_75000": 11535,
+      "errors_caught": 0.6582,
+      "precision": 0.3636,
+      "lift": 4.2797
+    },
+    {
+      "threshold": 0.87,
+      "flagged_share": 0.1623,
+      "flagged_per_75000": 12172,
+      "errors_caught": 0.6774,
+      "precision": 0.3546,
+      "lift": 4.1741
+    },
+    {
+      "threshold": 0.88,
+      "flagged_share": 0.172,
+      "flagged_per_75000": 12901,
+      "errors_caught": 0.6957,
+      "precision": 0.3436,
+      "lift": 4.0441
+    },
+    {
+      "threshold": 0.89,
+      "flagged_share": 0.1826,
+      "flagged_per_75000": 13692,
+      "errors_caught": 0.7155,
+      "precision": 0.3329,
+      "lift": 3.9191
+    },
+    {
+      "threshold": 0.9,
+      "flagged_share": 0.1951,
+      "flagged_per_75000": 14629,
+      "errors_caught": 0.74,
+      "precision": 0.3223,
+      "lift": 3.7935
+    },
+    {
+      "threshold": 0.91,
+      "flagged_share": 0.2099,
+      "flagged_per_75000": 15741,
+      "errors_caught": 0.7633,
+      "precision": 0.309,
+      "lift": 3.6368
+    },
+    {
+      "threshold": 0.92,
+      "flagged_share": 0.2282,
+      "flagged_per_75000": 17112,
+      "errors_caught": 0.7927,
+      "precision": 0.2951,
+      "lift": 3.4743
+    },
+    {
+      "threshold": 0.93,
+      "flagged_share": 0.2494,
+      "flagged_per_75000": 18706,
+      "errors_caught": 0.8172,
+      "precision": 0.2783,
+      "lift": 3.2764
+    },
+    {
+      "threshold": 0.94,
+      "flagged_share": 0.2786,
+      "flagged_per_75000": 20897,
+      "errors_caught": 0.8462,
+      "precision": 0.258,
+      "lift": 3.0369
+    },
+    {
+      "threshold": 0.95,
+      "flagged_share": 0.3188,
+      "flagged_per_75000": 23913,
+      "errors_caught": 0.8773,
+      "precision": 0.2338,
+      "lift": 2.7517
+    }
+  ]
+}
