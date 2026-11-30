@@ -1,0 +1,5 @@
+Icons in this folder were drawn for this application (Phase C, D0, 2026-11-06).
+They are dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+24 px grid, 1.75 px stroke, round caps and joins, stroke="currentColor" (the application
+substitutes a colour from app/theme/tokens.py when it renders them).

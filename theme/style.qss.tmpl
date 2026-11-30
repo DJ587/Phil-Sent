@@ -1,0 +1,221 @@
+/* The application's style sheet (docs/DESIGN.md). Every $${name} is a design token from
+   app/theme/tokens.py; app/theme/theme.py substitutes them for the light or dark scheme.
+   Styling lives here, not in widget code. Painted widgets (the step indicator, the comment
+   drawer, label cells, the focus ring) read the same tokens. */
+
+* { font-family: "${font_ui}"; }
+
+QWidget { background: ${paper}; color: ${ink}; font-size: ${body}pt; }
+QLabel { background: transparent; }
+QToolTip { background: ${sheet}; color: ${ink}; border: 1px solid ${rule_strong}; padding: 4px 8px; }
+
+/* ---------------------------------------------------------------- shell */
+#Header { background: ${paper}; border-bottom: 1px solid ${rule}; }
+#AppName { font-size: ${heading}pt; font-weight: 600; color: ${ink}; }
+#Footer { background: ${paper}; border-top: 1px solid ${rule}; }
+#Footer[empty="true"] { border-top: 1px solid ${paper}; }
+#FooterText { color: ${ink_2}; font-size: ${small}pt; }
+#Busy { color: ${ink}; font-size: ${small}pt; font-weight: 600; }
+#Page { background: ${paper}; }
+
+/* ---------------------------------------------------------------- type */
+#Title { font-size: ${title}pt; font-weight: 600; }
+#Heading { font-size: ${heading}pt; font-weight: 600; }
+#Lead { font-size: ${body}pt; color: ${ink}; }
+#Secondary, .Secondary { color: ${ink_2}; font-size: ${small}pt; }
+#Caution { color: ${ink_2}; font-size: ${small}pt; }
+#Display { font-size: ${display}pt; font-weight: 600; }
+
+/* ---------------------------------------------------------------- buttons */
+QPushButton {
+    background: transparent; color: ${ink}; border: 1px solid ${rule_strong};
+    border-radius: ${r_button}px; padding: 7px 16px; font-weight: 500;
+}
+QPushButton:hover { background: ${hover}; }
+QPushButton:pressed { background: ${rule}; }
+QPushButton:disabled { color: ${ink_2}; border-color: ${rule}; }
+QPushButton[role="primary"] {
+    background: ${primary}; color: ${on_primary}; border: 1px solid ${primary};
+}
+QPushButton[role="primary"]:hover { background: ${primary_hover}; border-color: ${primary_hover}; }
+QPushButton[role="primary"]:pressed { background: ${primary_pressed}; }
+QPushButton[role="primary"]:disabled { background: ${rule}; border-color: ${rule}; color: ${ink_2}; }
+QPushButton[role="link"] {
+    border: none; background: transparent; padding: 2px 4px; color: ${ink_2};
+    font-weight: 400; font-size: ${small}pt; text-decoration: underline;
+}
+QPushButton[role="link"]:hover { color: ${ink}; }
+
+/* filter tabs: a row of tabs on the sheet's top edge, not pills */
+QPushButton[role="filter"] {
+    background: transparent; border: none; border-bottom: 2px solid transparent;
+    border-radius: 0px; padding: 6px 12px 7px 12px; color: ${ink_2}; font-weight: 500;
+}
+QPushButton[role="filter"]:hover { color: ${ink}; background: ${hover}; }
+QPushButton[role="filter"]:checked { color: ${ink}; border-bottom: 2px solid ${ink}; }
+QPushButton[role="filter"][tone="pos"]:checked { border-bottom-color: ${pos_mark}; color: ${pos_text}; }
+QPushButton[role="filter"][tone="neg"]:checked { border-bottom-color: ${neg_mark}; color: ${neg_text}; }
+QPushButton[role="filter"][tone="neu"]:checked { border-bottom-color: ${neu_mark}; color: ${neu_text}; }
+QPushButton[role="filter"][tone="review"]:checked { border-bottom-color: ${review}; color: ${ink}; }
+
+QToolButton#Disclosure {
+    border: none; background: transparent; color: ${ink_2}; padding: 4px 0px; font-weight: 500;
+}
+QToolButton#Disclosure:hover { color: ${ink}; }
+
+/* ---------------------------------------------------------------- Welcome */
+#DropTray {
+    background: ${sheet}; border: 2px dashed ${rule_strong}; border-radius: ${r_tray}px;
+}
+#DropTray[dragging="true"] { border-color: ${primary}; background: ${selected}; }
+#TrayWords { background: transparent; }
+#TrayText { font-size: ${heading}pt; font-weight: 500; background: transparent; }
+#TrayHint { color: ${ink_2}; font-size: ${small}pt; background: transparent; }
+#VRule { background: ${rule}; }
+#RecentList { background: transparent; border: none; border-top: 1px solid ${rule}; }
+#RecentList::item { padding: 8px 4px; border-bottom: 1px solid ${rule}; color: ${ink}; }
+#RecentList::item:hover { background: ${hover}; }
+#RecentList::item:selected { background: ${selected}; color: ${ink}; }
+#Empty { color: ${ink_2}; }
+
+/* ---------------------------------------------------------------- Results */
+#Sheet { background: ${sheet}; border: 1px solid ${rule}; border-radius: ${r_sheet}px; }
+#FilterBar { background: ${sheet}; border: none; border-bottom: 1px solid ${rule}; }
+QTableView {
+    background: ${sheet}; alternate-background-color: ${sheet}; color: ${ink};
+    border: none; gridline-color: ${rule};
+    selection-background-color: ${selected}; selection-color: ${ink};
+}
+QHeaderView::section {
+    background: ${sheet}; color: ${ink_2}; border: none; border-bottom: 1px solid ${rule};
+    padding: 6px 8px; font-weight: 500; font-size: ${small}pt;
+}
+#SortNote { color: ${ink_2}; font-size: ${small}pt; padding-right: 8px; }
+#ReviewBar { background: ${review_tint}; border: none; border-bottom: 1px solid ${rule}; }
+#ReviewBar QLabel { color: ${ink}; }
+#Estimate { color: ${ink_2}; font-size: ${small}pt; }
+#Detail { background: ${sheet}; border: none; border-left: 1px solid ${rule}; }
+#DetailScroll, #DetailInner { background: ${sheet}; border: none; }
+#DetailComment { font-family: "${font_text}"; font-size: ${comment_large}pt; color: ${ink};
+                 background: transparent; }
+#DetailKey { color: ${ink_2}; font-size: ${small}pt; background: transparent; }
+#DetailValue { color: ${ink}; background: transparent; }
+#TechText { color: ${ink_2}; font-size: ${small}pt; background: transparent; }
+
+/* ---------------------------------------------------------------- steps 2 and 3 */
+#FieldLabel { color: ${ink}; font-weight: 500; }
+#Notice { background: ${sheet}; border: 1px solid ${rule}; border-left: 3px solid ${rule_strong};
+          border-radius: ${r_mark}px; }
+#NoticeText { color: ${ink}; }
+#SampleComment { font-family: "${font_text}"; font-size: ${comment_large}pt; color: ${ink};
+                 padding: 12px 0px; }
+#HRule { background: ${rule}; }
+#SavedBar { background: ${sheet}; border: 1px solid ${rule}; border-left: 3px solid ${primary};
+            border-radius: ${r_mark}px; }
+#SavedText { color: ${ink}; }
+
+QCheckBox { spacing: 8px; background: transparent; }
+QCheckBox::indicator { width: 16px; height: 16px; border: 1px solid ${rule_strong};
+                       border-radius: ${r_mark}px; background: ${sheet}; }
+QCheckBox::indicator:checked { background: ${primary}; border-color: ${primary};
+                               image: url(${icon_check}); }
+
+/* ---------------------------------------------------------------- inputs */
+QComboBox, QLineEdit, QSpinBox {
+    background: ${sheet}; color: ${ink}; border: 1px solid ${rule_strong};
+    border-radius: ${r_input}px; padding: 5px 8px; min-height: 20px;
+}
+QSpinBox { padding-right: 22px; }
+QSpinBox::up-button, QSpinBox::down-button { subcontrol-origin: border; width: 20px; border: none;
+                                             background: transparent; }
+QSpinBox::up-button { subcontrol-position: top right; }
+QSpinBox::down-button { subcontrol-position: bottom right; }
+QSpinBox::up-arrow { image: url(${icon_sort_up}); width: 12px; height: 12px; }
+QSpinBox::down-arrow { image: url(${icon_sort_down}); width: 12px; height: 12px; }
+QComboBox QAbstractItemView { background: ${sheet}; color: ${ink}; border: 1px solid ${rule_strong};
+                              selection-background-color: ${selected}; selection-color: ${ink}; }
+QComboBox::drop-down { border: none; width: 22px; }
+QComboBox::down-arrow { image: url(${icon_chevron}); width: 14px; height: 14px; }
+
+QProgressBar { background: ${rule}; border: none; border-radius: 2px; max-height: 4px; }
+QProgressBar::chunk { background: ${ink}; border-radius: 2px; }
+
+/* ---------------------------------------------------------------- scrollbars */
+QScrollBar:vertical { background: transparent; width: 12px; margin: 0px; }
+QScrollBar::handle:vertical { background: ${rule_strong}; min-height: 32px; border-radius: 4px; margin: 2px; }
+QScrollBar:horizontal { background: transparent; height: 12px; margin: 0px; }
+QScrollBar::handle:horizontal { background: ${rule_strong}; min-width: 32px; border-radius: 4px; margin: 2px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0px; height: 0px; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+
+/* the program's name in the header: a quiet signature, like the issuing office on a form */
+#Signature { color: ${ink_2}; font-size: ${body}pt; font-weight: 500; }
+
+/* ---------------------------------------------------------------- header: the Settings cog */
+QToolButton#HeaderButton {
+    background: transparent; border: 1px solid ${rule_strong}; border-radius: ${r_button}px;
+    padding: 0px;
+}
+QToolButton#HeaderButton:hover { background: ${hover}; border-color: ${ink_2}; }
+QToolButton#HeaderButton:pressed { background: ${rule}; }
+
+/* ---------------------------------------------------------------- page frames */
+/* every step page scrolls instead of squeezing; its action bar stays put (app/ui/layout.py) */
+#PageScroll, #PageInner, #PageColumn { background: ${paper}; border: none; }
+#ActionBar { background: ${paper}; border: none; border-top: 1px solid ${rule}; }
+#EmptySheet { background: ${sheet}; border: 1px solid ${rule}; border-radius: ${r_sheet}px;
+              color: ${ink_2}; padding: 24px; }
+QTableView#PreviewTable { background: ${sheet}; border: none; gridline-color: ${rule}; }
+QTableView#PreviewTable QHeaderView::section { border-right: 1px solid ${rule}; }
+
+/* ---------------------------------------------------------------- footer indicators (M4) */
+/* shown for as long as the program differs from the tested one: changed lists, another model */
+QPushButton[role="indicator"] {
+    background: ${sheet}; color: ${ink}; border: 1px solid ${rule_strong};
+    border-radius: ${r_mark}px; padding: 2px 8px; font-size: ${small}pt; font-weight: 500;
+}
+QPushButton[role="indicator"]:hover { background: ${hover}; }
+
+/* ---------------------------------------------------------------- dialogs (M4) */
+QDialog#Dialog { background: ${paper}; }
+#DialogTitle { font-size: ${title}pt; font-weight: 600; }
+#DialogMessage { font-size: ${body}pt; color: ${ink}; }
+#DialogScroll, #DialogInner { background: ${paper}; border: none; }
+#ColumnHead { font-weight: 600; color: ${ink}; }
+#FigureMain { font-weight: 600; color: ${ink}; font-size: ${heading}pt; }
+#InlineNote { color: ${ink}; background: ${sheet}; border: 1px solid ${rule};
+              border-left: 3px solid ${rule_strong}; border-radius: ${r_mark}px; padding: 6px 10px; }
+#TabBar { background: transparent; border-bottom: 1px solid ${rule}; }
+QPlainTextEdit { background: ${sheet}; color: ${ink}; border: 1px solid ${rule};
+                 border-radius: ${r_input}px; padding: 6px; }
+QSplitter::handle { background: ${rule}; height: 1px; }
+QRadioButton { spacing: 8px; background: transparent; }
+/* the same 18 px circle checked or not: 16 + 2 x 1 px border, or 8 + 2 x 5 px */
+QRadioButton::indicator { width: 16px; height: 16px; border: 1px solid ${rule_strong};
+                          border-radius: 9px; background: ${sheet}; }
+QRadioButton::indicator:checked { width: 8px; height: 8px; border: 5px solid ${primary};
+                                  background: ${on_primary}; }
+QTableWidget { outline: 0; }
+#CellHolder { background: transparent; }
+QTableWidget QComboBox { padding: 1px 6px; min-height: 18px; }
+
+/* ---------------------------------------------------------------- revision 2 */
+#Summary { font-size: ${heading}pt; color: ${ink}; }
+#EmptyText { color: ${ink}; font-size: ${body}pt; background: transparent; }
+QFrame#EmptySheet { background: ${sheet}; border: 1px solid ${rule}; border-radius: ${r_sheet}px; }
+#ReviewComment { font-family: "${font_text}"; font-size: ${comment_large}pt; color: ${ink};
+                 background: transparent; }
+QPushButton[role="choice"] {
+    background: ${sheet}; color: ${ink}; border: 1px solid ${rule_strong};
+    border-radius: ${r_button}px; padding: 10px 16px; font-size: ${heading}pt; font-weight: 600;
+}
+QPushButton[role="choice"]:hover { background: ${hover}; }
+QPushButton[role="choice"][tone="pos"] { border-left: 6px solid ${pos_mark}; color: ${pos_text}; }
+QPushButton[role="choice"][tone="neu"] { border-left: 6px solid ${neu_mark}; color: ${neu_text}; }
+QPushButton[role="choice"][tone="neg"] { border-left: 6px solid ${neg_mark}; color: ${neg_text}; }
+QPushButton[role="choice"][current="true"] { border-width: 2px; border-left-width: 6px; }
+QLineEdit#Search { padding: 3px 8px; }
+#TourBubble { background: ${sheet}; border: 2px solid ${primary}; border-radius: ${r_button}px; }
+#TourCount { color: ${ink_2}; font-size: ${small}pt; background: transparent; }
+#TourTitle { color: ${ink}; font-size: ${heading}pt; font-weight: 600; background: transparent; }
+#TourText { color: ${ink}; background: transparent; }
